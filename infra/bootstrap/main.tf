@@ -17,14 +17,12 @@ variable "region" {
 }
 
 variable "github_owner" {
-  type    = string
-  default = "matowastaken"
+  type = string
 }
 
 # GitHub emits immutable subject claims: repo:<owner>@<owner_id>/<repo>@<repo_id>:...
 variable "github_owner_id" {
-  type    = string
-  default = "141420274"
+  type = string
 }
 
 provider "aws" {
