@@ -1,0 +1,32 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+
+# Terraform (state lives in S3, never in git)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# Data: only tiny samples are tracked
+data/*
+!data/sample/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
