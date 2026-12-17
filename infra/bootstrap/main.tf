@@ -21,6 +21,12 @@ variable "github_owner" {
   default = "matowastaken"
 }
 
+# GitHub emits immutable subject claims: repo:<owner>@<owner_id>/<repo>@<repo_id>:...
+variable "github_owner_id" {
+  type    = string
+  default = "141420274"
+}
+
 provider "aws" {
   region = var.region
   default_tags {
@@ -88,7 +94,7 @@ data "aws_iam_policy_document" "trust" {
     condition {
       test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${var.github_owner}/*:ref:refs/heads/main"]
+      values   = ["repo:${var.github_owner}@${var.github_owner_id}/*:ref:refs/heads/main"]
     }
   }
 }
