@@ -1,0 +1,11 @@
+# Copy to backend.tf (git-ignored) AFTER the first apply, then migrate the state:
+#   terraform init -migrate-state -backend-config="bucket=tfstate-<account_id>-eun1"
+# On a fresh clone with the state already in S3, copy it and run the same init without -migrate-state.
+terraform {
+  backend "s3" {
+    key          = "bootstrap/terraform.tfstate"
+    region       = "eu-north-1"
+    use_lockfile = true
+    encrypt      = true
+  }
+}
