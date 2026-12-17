@@ -16,6 +16,7 @@ dist/
 *.tfvars
 !*.tfvars.example
 crash.log
+infra/bootstrap/backend.tf
 
 # Secrets and local config
 .env
